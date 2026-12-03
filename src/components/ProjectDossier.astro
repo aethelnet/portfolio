@@ -40,6 +40,24 @@
       </div>
     </div>
 
+    <!-- Optional Inline Interface Preview (for Live Web Apps like Feed & Daily) -->
+    <div id="dossier-preview-container" class="hidden space-y-2">
+      <div class="flex items-center justify-between">
+        <div class="text-[10px] font-mono-tech uppercase tracking-wider text-[var(--text-muted)]">
+          Interface-Vorschau (Live App)
+        </div>
+        <button id="dossier-preview-expand" type="button" class="text-[10px] font-mono-tech text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer bg-transparent border-0 p-0">
+          VOLLBILD-GALERIE ↗
+        </button>
+      </div>
+      <div id="dossier-preview-frame" class="rounded border border-[var(--border-strong)] bg-white overflow-hidden shadow-sm cursor-pointer group">
+        <img id="dossier-preview-img" src="" alt="" class="w-full h-auto max-h-56 object-cover object-top block group-hover:scale-[1.01] transition-transform duration-200" />
+      </div>
+      <div id="dossier-preview-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+        <!-- Dynamically injected preview tab buttons -->
+      </div>
+    </div>
+
     <!-- Architectural Deep Dive -->
     <div class="space-y-3">
       <div class="text-[10px] font-mono-tech uppercase tracking-wider text-[var(--text-muted)]">
@@ -86,12 +104,19 @@
 </aside>
 
 <script>
+  interface DossierPreview {
+    label: string;
+    src: string;
+    alt: string;
+  }
+
   interface DossierData {
     index: string;
     title: string;
     sub: string;
     metrics: { label: string; value: string }[];
     paragraphs: string[];
+    previews?: DossierPreview[];
     liveLink?: string | null;
     liveLabel?: string;
     repoLink: string;
@@ -99,8 +124,58 @@
   }
 
   const DOSSIERS: Record<string, DossierData> = {
+    feed: {
+      index: 'DOSSIER // 01 - LOCAL-FIRST READING DESK & E2EE CIRCLE',
+      title: 'Feed (Substrate Desk)',
+      sub: 'Ruhiger 2D-Lesetisch, Block-Editor & Ende-zu-Ende-verschlüsselter Kreis',
+      metrics: [
+        { label: 'Architektur', value: 'Zero-Account · Zero-Build · PWA' },
+        { label: 'Kryptographie', value: 'ECDH P-256 + AES-256-GCM (Fail-Closed)' },
+        { label: 'Runtime & UI', value: 'Python 3 Stdlib (0 Deps) · 7 Sprachen' },
+        { label: 'Live-Instanz', value: 'feed.aethelburg.network' }
+      ],
+      previews: [
+        { label: '2D Tisch', src: '/previews/feed-desk.png', alt: 'Feed 2D Lesetisch mit Büchern und Audio' },
+        { label: 'Zeitung · 7 Spr.', src: '/previews/feed-newsprint.png', alt: 'Feed Newsprint-Papier-Preset mit 7 UI-Sprachen' },
+        { label: 'Blatt-Editor', src: '/previews/feed-sheet.png', alt: 'Feed Vollbild-Blatt-Editor mit Zitaten' },
+        { label: 'Weltkarte', src: '/previews/feed-map.png', alt: 'Feed Equal-Earth Offline-Vektorweltkarte' }
+      ],
+      paragraphs: [
+        'Ersetzt algorithmische Endlos-Feeds durch einen ruhigen, endlichen 2D-Lesetisch im Browser (IndexedDB + localStorage) mit 22 offenen Kultur- und Archiv-Adaptern (OpenLibrary, Internet Archive, Bandcamp, Wikimedia, arXiv, PeerTube, RSS/Atom) sowie eigenem Markdown-/LaTeX-Blatt-Editor.',
+        'Teilen ohne Account, Passwort oder Tracking: Jedes Gerät erzeugt ein lokales ECDSA/ECDH-P-256-Schlüsselpaar. Beiträge an gegenseitige Freunde (↔) sind strikt fail-closed Ende-zu-Ende-verschlüsselt; Multi-Device-Sync (PC ↔ Handy) nutzt einen Zero-Knowledge-Vault mit QR-Kopplung, Offline-Recovery-Code, vollständigem Local-Wipe und atomarer Schlüssel-Rotation.',
+        'Inklusive 27-KB-Offline-Vektorweltkarte (Equal Earth, null externe Tile-Server), automatischer EXIF/GPS-Bereinigung bei Foto-Uploads, strikter script-src-CSP und 7 voll lokalisierten UI-Sprachen inklusive Persisch (RTL).'
+      ],
+      liveLink: 'https://feed.aethelburg.network/',
+      liveLabel: 'FEED LIVE ÖFFNEN',
+      repoLink: 'https://github.com/aethelnet/feed',
+      repoLabel: 'FEED REPOSITORY'
+    },
+    daily: {
+      index: 'DOSSIER // 02 - SIGNED-GRAPH HABITS & LIQUID ODE',
+      title: 'Daily',
+      sub: 'Local-First Gewohnheits-Graph, Liquid Relaxation ODE & TabPFN v2',
+      metrics: [
+        { label: 'Dual-Engine', value: 'Liquid ODE (τ-Fit) + TabPFN v2' },
+        { label: 'Sync & Crypto', value: 'AES-256-GCM CRDT (WebDAV / Gist)' },
+        { label: 'Plattformen', value: 'Offline PWA · .deb / .rpm / .apk' },
+        { label: 'Live-App', value: 'daily.aethelburg.network' }
+      ],
+      previews: [
+        { label: 'Heute · +/- Graph', src: '/previews/daily-today.png', alt: 'Daily Heute-Ansicht mit +/- Gewohnheitskarten' },
+        { label: 'Analyse · ODE & TabPFN', src: '/previews/daily-analysis.png', alt: 'Daily Analyse-Ansicht mit Liquid ODE und TabPFN v2' }
+      ],
+      paragraphs: [
+        'Ein ruhiges, kompromisslos lokales Werkzeug für Gewohnheiten, Energie und Tagesrhythmen — komplett ohne Cloud-Account, Presets oder Tracking. Läuft offline als installierbare PWA im Browser oder selbstgehostet mit lokalem TabPFN v2 Foundation Model.',
+        'Gewohnheiten lassen sich über einen zyklenfreien +/- Live-Graphen verknüpfen (z. B. Lesen +1 → Kreativ, Später Kaffee −0,5 → Deep Work). Ein zeitkontinuierliches Liquid-Relaxations-ODE-Modell (ds/dt = -(s−s0)/τ + Σ w_i u_i) und TabPFN v2 berechnen 24h-Rhythmen und Prognosen direkt aus den eigenen Signalen.',
+        'Konfliktfreier Multi-Device-Sync via CRDT-Tombstones und clientseitiger AES-256-GCM-Verschlüsselung über beliebige WebDAV-Ordner oder private GitHub-Gists — inklusive QR-Pairing, zweisprachiger DE/EN-Oberfläche und fertigen Linux-/Desktop-/Android-Releases.'
+      ],
+      liveLink: 'https://daily.aethelburg.network/',
+      liveLabel: 'DAILY LIVE ÖFFNEN',
+      repoLink: 'https://github.com/aethelnet/Daily',
+      repoLabel: 'DAILY REPOSITORY'
+    },
     arc: {
-      index: 'DOSSIER // 01 - FRONTIER AI',
+      index: 'DOSSIER // 03 - FRONTIER AI',
       title: 'ARC-AGI-3 Sovereign Solver',
       sub: 'Domain-Agnostische Kausale Weltmodelle & PSPACE-Graphensuche',
       metrics: [
@@ -120,7 +195,7 @@
       repoLabel: 'ARC-3 REPOSITORY'
     },
     museum: {
-      index: 'DOSSIER // 02 - FORENSIC MULTIGRAPH & RESTITUTION',
+      index: 'DOSSIER // 04 - FORENSIC MULTIGRAPH & RESTITUTION',
       title: 'Project Echo (Shadow Museum Atlas)',
       sub: 'Evidenz-Multigraphen, Epistemische 4-Stufen-Gewichtung & On-Chain Notarisierung',
       metrics: [
@@ -140,7 +215,7 @@
       repoLabel: 'MULTIGRAPH REPO'
     },
     edison: {
-      index: 'DOSSIER // 03 - DETERMINISTIC STATE MACHINE',
+      index: 'DOSSIER // 05 - DETERMINISTIC STATE MACHINE',
       title: 'Edison Store Engine (WASM)',
       sub: 'WASM OCGCore Duel Simulator & Store Locals Platform',
       metrics: [
@@ -159,7 +234,7 @@
       repoLabel: 'WASM ENGINE REPO'
     },
     lgnn: {
-      index: 'DOSSIER // 04 - DYNAMICAL SYSTEMS',
+      index: 'DOSSIER // 06 - DYNAMICAL SYSTEMS',
       title: 'Liquid Neural Core',
       sub: 'Zeitkontinuierliche Nichtlineare Differenzialgleichungen',
       metrics: [
@@ -178,7 +253,7 @@
       repoLabel: 'LGNN NODE REPO'
     },
     volt: {
-      index: 'DOSSIER // 05 - CYBER-PHYSICAL SYSTEMS',
+      index: 'DOSSIER // 07 - CYBER-PHYSICAL SYSTEMS',
       title: 'VoltGrid Cyber-Physical Core',
       sub: 'Kontinuierliche 3-Phasen-Dynamik, Fortescue-Transformation & DIN VDE Constraint Solver',
       metrics: [
@@ -198,7 +273,7 @@
       repoLabel: 'VOLTGRID REPO'
     },
     audio: {
-      index: 'DOSSIER // 06 - SYSTEMS ARCHITECTURE & DSP',
+      index: 'DOSSIER // 08 - SYSTEMS ARCHITECTURE & DSP',
       title: 'Audio Engine Core',
       sub: 'C++20 Real-Time DSP, Lock-Free Streaming & Plugin Delay Compensation',
       metrics: [
@@ -237,8 +312,16 @@
     const dRepoLabel = document.getElementById('dossier-repo-label');
     const interactiveContainer = document.getElementById('dossier-interactive-container');
     const interactiveBtn = document.getElementById('dossier-interactive-btn');
+    const previewContainer = document.getElementById('dossier-preview-container');
+    const previewFrame = document.getElementById('dossier-preview-frame');
+    const previewExpand = document.getElementById('dossier-preview-expand');
+    const previewImg = document.getElementById('dossier-preview-img') as HTMLImageElement | null;
+    const previewTabs = document.getElementById('dossier-preview-tabs');
+    let activePreviewIdx = 0;
 
     const ICONS: Record<string, string> = {
+      feed: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="w-6 h-6 text-emerald-500" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="10" rx="1" stroke-width="1.5" fill="currentColor" fill-opacity="0.16"/><rect x="13" y="3" width="8" height="6" rx="1" stroke-width="1.5"/><rect x="3" y="15" width="8" height="6" rx="1" stroke-width="1.5"/><rect x="13" y="11" width="8" height="10" rx="1" stroke-width="1.5"/><circle cx="7" cy="8" r="1.2" fill="currentColor"/></svg>`,
+      daily: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="w-6 h-6 text-teal-500" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18" stroke-width="0.75" stroke-dasharray="2 2" stroke-opacity="0.55"/><path d="M3 16c2.5-7 5-9.5 8-5s5 2.5 10-5" stroke-width="1.75"/><circle cx="6.5" cy="9.5" r="1.6" fill="currentColor"/><circle cx="13" cy="12.5" r="1.6" stroke-width="1.5" fill="var(--bg-card)"/><circle cx="19.5" cy="7.5" r="1.6" fill="currentColor"/></svg>`,
       arc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="w-6 h-6 text-emerald-500" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1.5" stroke-width="1.5"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18" stroke-width="0.75" stroke-dasharray="1.5 2" stroke-opacity="0.6"/><rect x="9" y="9" width="6" height="6" fill="currentColor" fill-opacity="0.25" stroke-width="1.5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>`,
       museum: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="w-6 h-6 text-amber-500" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="4.5" stroke-width="0.75" stroke-dasharray="2 2" stroke-opacity="0.5"/><path d="M7.8 16.2L10.8 7.8M13.2 7.8L16.2 16.2M8.5 18h7" stroke-width="1.25"/><circle cx="6" cy="18" r="2.5" stroke-width="1.5"/><circle cx="18" cy="18" r="2.5" stroke-width="1.5"/><circle cx="12" cy="6" r="2.5" stroke-width="1.5" fill="currentColor" fill-opacity="0.3"/></svg>`,
       edison: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="w-6 h-6 text-cyan-500" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.5 20.5 7.5 20.5 16.5 12 21.5 3.5 16.5 3.5 7.5" stroke-width="1.5"/><path d="M12 7.5v9M7.5 10l9 4M7.5 14l9-4" stroke-width="0.9" stroke-opacity="0.7"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>`,
@@ -269,6 +352,37 @@
         dBody.innerHTML = data.paragraphs.map(p => `<p>${p}</p>`).join('');
       }
 
+      if (previewContainer && previewImg && previewTabs) {
+        if (data.previews && data.previews.length > 0) {
+          activePreviewIdx = 0;
+          const renderPreview = (idx: number) => {
+            activePreviewIdx = idx;
+            const pv = data.previews![idx] || data.previews![0];
+            previewImg.src = pv.src;
+            previewImg.alt = pv.alt;
+            previewTabs.querySelectorAll('button[data-pv-idx]').forEach(btn => {
+              const bIdx = Number(btn.getAttribute('data-pv-idx'));
+              btn.className = bIdx === idx
+                ? 'px-2 py-1 rounded text-[10px] font-mono-tech border border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-primary)] font-bold cursor-pointer shrink-0 transition-all'
+                : 'px-2 py-1 rounded text-[10px] font-mono-tech border border-[var(--border-hairline)] hover:border-[var(--text-primary)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer shrink-0 transition-all';
+            });
+          };
+          previewTabs.innerHTML = data.previews
+            .map((pv, i) => `<button type="button" data-pv-idx="${i}">${pv.label}</button>`)
+            .join('');
+          previewTabs.querySelectorAll('button[data-pv-idx]').forEach(btn => {
+            btn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              renderPreview(Number(btn.getAttribute('data-pv-idx') || 0));
+            });
+          });
+          renderPreview(0);
+          previewContainer.classList.remove('hidden');
+        } else {
+          previewContainer.classList.add('hidden');
+        }
+      }
+
       if (dLiveLink && dRepoLink) {
         if (data.liveLink) {
           dLiveLink.classList.remove('hidden');
@@ -283,7 +397,15 @@
         if (dRepoLabel) dRepoLabel.textContent = data.repoLabel || 'GITHUB REPO';
       }
 
-      if (id === 'arc') {
+      if (id === 'feed') {
+        interactiveContainer?.classList.remove('hidden');
+        const lbl = document.getElementById('dossier-interactive-label');
+        if (lbl) lbl.textContent = 'INTERAKTIVE FEED-GALERIE & ARCHITEKTUR-TOUR ÖFFNEN';
+      } else if (id === 'daily') {
+        interactiveContainer?.classList.remove('hidden');
+        const lbl = document.getElementById('dossier-interactive-label');
+        if (lbl) lbl.textContent = 'INTERAKTIVE DAILY-GALERIE & ODE-ANSICHT ÖFFNEN';
+      } else if (id === 'arc') {
         interactiveContainer?.classList.remove('hidden');
         const lbl = document.getElementById('dossier-interactive-label');
         if (lbl) lbl.textContent = 'INTERAKTIVEN TRAJEKTORIE-SCRUBBER STARTEN';
@@ -327,9 +449,20 @@
       open(activeId);
     });
 
+    const launchShowcase = () => {
+      if (activeId === 'feed' || activeId === 'daily') {
+        close();
+        window.dispatchEvent(new CustomEvent('open-app-showcase', { detail: { id: activeId, slideIdx: activePreviewIdx } }));
+      }
+    };
+    previewFrame?.addEventListener('click', launchShowcase);
+    previewExpand?.addEventListener('click', launchShowcase);
+
     interactiveBtn?.addEventListener('click', () => {
       close();
-      if (activeId === 'arc') {
+      if (activeId === 'feed' || activeId === 'daily') {
+        window.dispatchEvent(new CustomEvent('open-app-showcase', { detail: { id: activeId, slideIdx: activePreviewIdx } }));
+      } else if (activeId === 'arc') {
         window.dispatchEvent(new CustomEvent('open-arc-scrubber'));
       } else if (activeId === 'museum') {
         window.dispatchEvent(new CustomEvent('open-museum-graph'));

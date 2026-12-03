@@ -82,3 +82,12 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   outline: 1.5px solid var(--text-primary);
   outline-offset: 1px;
 }
+
+/* Clean horizontal scroll rails without native scrollbar chrome */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

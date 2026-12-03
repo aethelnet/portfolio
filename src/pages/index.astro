@@ -9,6 +9,7 @@ import LgnnSandboxModal from '../components/LgnnSandboxModal.astro';
 import EdisonReplayModal from '../components/EdisonReplayModal.astro';
 import VoltGridModal from '../components/VoltGridModal.astro';
 import AudioEngineModal from '../components/AudioEngineModal.astro';
+import AppShowcaseModal from '../components/AppShowcaseModal.astro';
 import '../styles/global.css';
 ---
 
@@ -20,18 +21,18 @@ import '../styles/global.css';
     <link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AURATIC SYSTEMS // Autonomous Neurosymbolics & Dynamical Systems</title>
-    <meta name="description" content="Portfolio für autonome Neurosymbolik, kontinuierliche Liquid Neural Networks, ARC-AGI-3 World Models und Provenienz-Kartographie." />
+    <title>AURATIC SYSTEMS // Local-First Software, Neurosymbolics &amp; Dynamical Systems</title>
+    <meta name="description" content="Engineering-Labor für ruhige Local-First Web-Apps (Feed, Daily), autonome Neurosymbolik, kontinuierliche Liquid Neural ODEs und C++20 Echtzeit-Audio-DSP." />
     
     <!-- OpenGraph & Social Previews -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://auraticsystems.com/" />
-    <meta property="og:title" content="AURATIC SYSTEMS // Autonomous Neurosymbolics & Dynamical Systems" />
-    <meta property="og:description" content="Engineering lab for autonomous causal world models, real-time C++20 DSP engines, continuous liquid ODEs, and cyber-physical networks." />
+    <meta property="og:title" content="AURATIC SYSTEMS // Local-First Software, Neurosymbolics & Dynamical Systems" />
+    <meta property="og:description" content="Calm local-first web apps (Feed 2D Reading Desk, Daily Habit ODE), autonomous causal world models, real-time C++20 DSP engines, and continuous liquid ODEs." />
     <meta property="og:image" content="https://auraticsystems.com/og-preview.svg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="AURATIC SYSTEMS // Autonomous Neurosymbolics & Dynamical Systems" />
-    <meta name="twitter:description" content="Engineering lab for autonomous causal world models, real-time C++20 DSP engines, continuous liquid ODEs, and cyber-physical networks." />
+    <meta name="twitter:title" content="AURATIC SYSTEMS // Local-First Software, Neurosymbolics & Dynamical Systems" />
+    <meta name="twitter:description" content="Calm local-first web apps (Feed 2D Reading Desk, Daily Habit ODE), autonomous causal world models, real-time C++20 DSP engines, and continuous liquid ODEs." />
     <meta name="twitter:image" content="https://auraticsystems.com/og-preview.svg" />
     <link rel="canonical" href="https://auraticsystems.com/" />
     
@@ -44,9 +45,11 @@ import '../styles/global.css';
           "@type": "Person",
           "name": "Auratic Systems",
           "jobTitle": "Systems & Research Engineer",
-          "description": "Autonomous Neurosymbolics, Continuous Liquid Neural ODEs, Real-Time C++20 DSP Engines, and Provenance Cartography.",
+          "description": "Local-First Web Applications (Feed, Daily), End-to-End Encrypted Sync, Autonomous Neurosymbolics, Continuous Liquid Neural ODEs, and Real-Time C++20 DSP Engines.",
           "url": "https://auraticsystems.com/",
           "knowsAbout": [
+            "Local-First Software & Offline PWAs",
+            "End-to-End Encrypted Multi-Device Sync",
             "Neurosymbolic AI",
             "Continuous Liquid Neural Networks",
             "Dynamical Systems & ODE Integrators",
@@ -117,21 +120,46 @@ import '../styles/global.css';
     </header>
 
     <!-- 02 // Center Stage (Monumental Typography & Field Hint) -->
-    <main class="relative z-10 px-5 sm:px-10 my-auto max-w-4xl pointer-events-none" style="transform: translateZ(0); backface-visibility: hidden;">
+    <main class="relative z-10 px-5 sm:px-10 my-auto max-w-xl xl:max-w-2xl pointer-events-none" style="transform: translateZ(0); backface-visibility: hidden;">
       <div class="space-y-4">
         <div class="text-[11px] font-mono-tech uppercase tracking-widest text-[var(--text-muted)]">
-          // AUTONOME NEUROSYMBOLIK & ZEITKONTINUIERLICHE DYNAMIK
+          // LOCAL-FIRST SOFTWARE · NEUROSYMBOLIK · ZEITKONTINUIERLICHE DYNAMIK
         </div>
         
-        <h1 class="text-3xl sm:text-6xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.08]">
+        <h1 class="text-3xl sm:text-5xl xl:text-6xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.08]">
           Architektur für <br />
-          <span class="font-editorial font-normal italic text-[var(--text-secondary)]">fluide Intelligenz</span> &amp; Nichtlinearität.
+          <span class="font-editorial font-normal italic text-[var(--text-secondary)]">fluide Intelligenz</span> &amp; ruhige Werkzeuge.
         </h1>
 
         <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed max-w-xl">
-          Wir modellieren kontinuierliche physikalische Zustandsräume statt diskreter Textmuster. 
-          Klicke und ziehe den kinetischen Attraktor-Punkt, um Trajektorien zu spannen, oder bewege den Cursor, um das Vektorfeld zu krümmen.
+          Wir bauen eigenständige Local-First Web-Apps (ohne Account, ohne Tracking, Ende-zu-Ende-verschlüsselt) und modellieren kontinuierliche physikalische Zustandsräume.
+          Ziehe den Attraktor-Punkt im Phasenraum oder öffne ein Live-System direkt:
         </p>
+
+        <!-- Direct Live App Flagship Strip -->
+        <div class="pointer-events-auto flex flex-wrap items-center gap-2.5 pt-1 font-mono-tech text-[11px]">
+          <div class="inline-flex items-stretch rounded border border-[var(--border-strong)] bg-[var(--bg-card)]/95 backdrop-blur-sm shadow-xs overflow-hidden">
+            <button type="button" class="waypoint-btn px-3 py-1.5 flex items-center gap-2 text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] transition-colors cursor-pointer" data-id="feed">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span class="font-bold">FEED</span>
+              <span class="text-[var(--text-muted)] hidden sm:inline">· 2D Desk &amp; E2EE Circle</span>
+            </button>
+            <a href="https://feed.aethelburg.network/" target="_blank" rel="noreferrer" title="Feed live öffnen (feed.aethelburg.network)" class="px-2.5 py-1.5 border-l border-[var(--border-hairline)] bg-[var(--text-primary)] text-[var(--bg-primary)] font-bold hover:opacity-90 transition-opacity flex items-center">
+              LIVE ↗
+            </a>
+          </div>
+
+          <div class="inline-flex items-stretch rounded border border-[var(--border-strong)] bg-[var(--bg-card)]/95 backdrop-blur-sm shadow-xs overflow-hidden">
+            <button type="button" class="waypoint-btn px-3 py-1.5 flex items-center gap-2 text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] transition-colors cursor-pointer" data-id="daily">
+              <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+              <span class="font-bold">DAILY</span>
+              <span class="text-[var(--text-muted)] hidden sm:inline">· Habit Graph &amp; Liquid ODE</span>
+            </button>
+            <a href="https://daily.aethelburg.network/" target="_blank" rel="noreferrer" title="Daily live öffnen (daily.aethelburg.network)" class="px-2.5 py-1.5 border-l border-[var(--border-hairline)] bg-[var(--text-primary)] text-[var(--bg-primary)] font-bold hover:opacity-90 transition-opacity flex items-center">
+              LIVE ↗
+            </a>
+          </div>
+        </div>
       </div>
     </main>
 
@@ -139,49 +167,59 @@ import '../styles/global.css';
     <footer class="relative z-10 w-full px-5 sm:px-10 py-5 border-t border-[var(--border-hairline)] bg-[var(--bg-primary)]/80 backdrop-blur-md">
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <!-- Waypoint Triggers (Horizontal Snap-Reel on Mobile, clean flex on desktop) -->
-        <div class="flex items-center gap-2 sm:gap-2.5 text-xs font-mono-tech overflow-x-auto no-scrollbar max-w-full py-1">
-          <span class="text-[10px] text-[var(--text-muted)] mr-1 uppercase shrink-0">ATTRAKTOREN:</span>
-          
-          <button class="waypoint-btn px-2.5 py-1.5 rounded border border-[var(--border-hairline)] hover:border-[var(--text-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer flex items-center gap-1.5 shrink-0" data-id="arc">
-            <ProjectIcon id="arc" class="w-3.5 h-3.5 text-emerald-500" />
-            <span>01 // ARC-AGI-3</span>
-          </button>
-          
-          <button class="waypoint-btn px-2.5 py-1.5 rounded border border-[var(--border-hairline)] hover:border-[var(--text-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer flex items-center gap-1.5 shrink-0" data-id="museum">
-            <ProjectIcon id="museum" class="w-3.5 h-3.5 text-amber-500" />
-            <span>02 // SHADOW MUSEUM</span>
-          </button>
-          
-          <button class="waypoint-btn px-2.5 py-1.5 rounded border border-[var(--border-hairline)] hover:border-[var(--text-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer flex items-center gap-1.5 shrink-0" data-id="edison">
-            <ProjectIcon id="edison" class="w-3.5 h-3.5 text-cyan-500" />
-            <span>03 // EDISON ENGINE</span>
-          </button>
-          
-          <button class="waypoint-btn px-2.5 py-1.5 rounded border border-[var(--border-hairline)] hover:border-[var(--text-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer flex items-center gap-1.5 shrink-0" data-id="lgnn">
-            <ProjectIcon id="lgnn" class="w-3.5 h-3.5 text-purple-500" />
-            <span>04 // LIQUID ODE</span>
-          </button>
-          
-          <button class="waypoint-btn px-2.5 py-1.5 rounded border border-[var(--border-hairline)] hover:border-[var(--text-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer flex items-center gap-1.5 shrink-0" data-id="volt">
-            <ProjectIcon id="volt" class="w-3.5 h-3.5 text-amber-400" />
-            <span>05 // VOLT GRID</span>
+        <div class="flex items-center gap-1.5 text-[11px] font-mono-tech overflow-x-auto no-scrollbar max-w-full py-1">
+          <span class="text-[10px] text-[var(--text-muted)] mr-1 uppercase shrink-0">SYSTEME:</span>
+
+          <button class="waypoint-btn px-2 py-1 rounded border border-emerald-500/60 hover:border-[var(--text-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer flex items-center gap-1.5 shrink-0" data-id="feed">
+            <ProjectIcon id="feed" class="w-3.5 h-3.5 text-emerald-500" />
+            <span>01 // FEED</span>
           </button>
 
-          <button class="waypoint-btn px-2.5 py-1.5 rounded border border-[var(--border-hairline)] hover:border-[var(--text-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer flex items-center gap-1.5 shrink-0" data-id="audio">
+          <button class="waypoint-btn px-2 py-1 rounded border border-teal-500/60 hover:border-[var(--text-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer flex items-center gap-1.5 shrink-0" data-id="daily">
+            <ProjectIcon id="daily" class="w-3.5 h-3.5 text-teal-500" />
+            <span>02 // DAILY</span>
+          </button>
+
+          <button class="waypoint-btn px-2 py-1 rounded border border-[var(--border-hairline)] hover:border-[var(--text-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer flex items-center gap-1.5 shrink-0" data-id="arc">
+            <ProjectIcon id="arc" class="w-3.5 h-3.5 text-emerald-500" />
+            <span>03 // ARC-AGI-3</span>
+          </button>
+          
+          <button class="waypoint-btn px-2 py-1 rounded border border-[var(--border-hairline)] hover:border-[var(--text-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer flex items-center gap-1.5 shrink-0" data-id="museum">
+            <ProjectIcon id="museum" class="w-3.5 h-3.5 text-amber-500" />
+            <span>04 // MUSEUM</span>
+          </button>
+          
+          <button class="waypoint-btn px-2 py-1 rounded border border-[var(--border-hairline)] hover:border-[var(--text-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer flex items-center gap-1.5 shrink-0" data-id="edison">
+            <ProjectIcon id="edison" class="w-3.5 h-3.5 text-cyan-500" />
+            <span>05 // EDISON</span>
+          </button>
+          
+          <button class="waypoint-btn px-2 py-1 rounded border border-[var(--border-hairline)] hover:border-[var(--text-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer flex items-center gap-1.5 shrink-0" data-id="lgnn">
+            <ProjectIcon id="lgnn" class="w-3.5 h-3.5 text-purple-500" />
+            <span>06 // LIQUID ODE</span>
+          </button>
+          
+          <button class="waypoint-btn px-2 py-1 rounded border border-[var(--border-hairline)] hover:border-[var(--text-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer flex items-center gap-1.5 shrink-0" data-id="volt">
+            <ProjectIcon id="volt" class="w-3.5 h-3.5 text-amber-400" />
+            <span>07 // VOLT GRID</span>
+          </button>
+
+          <button class="waypoint-btn px-2 py-1 rounded border border-[var(--border-hairline)] hover:border-[var(--text-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer flex items-center gap-1.5 shrink-0" data-id="audio">
             <ProjectIcon id="audio" class="w-3.5 h-3.5 text-rose-500" />
-            <span>06 // AUDIO CORE</span>
+            <span>08 // AUDIO</span>
           </button>
         </div>
 
         <!-- Meta & Links -->
-        <div class="flex items-center gap-5 text-[11px] font-mono-tech text-[var(--text-muted)]">
-          <a href="https://github.com/aethelnet" target="_blank" rel="noreferrer" class="hover:text-[var(--text-primary)] transition-colors">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono-tech text-[var(--text-muted)] shrink-0">
+          <a href="https://github.com/aethelnet" target="_blank" rel="noreferrer" class="hover:text-[var(--text-primary)] transition-colors whitespace-nowrap">
             GITHUB ↗
           </a>
-          <button type="button" onclick="document.getElementById('auratic-legal-modal').style.display='flex'" class="hover:text-[var(--text-primary)] transition-colors cursor-pointer bg-transparent border-0 p-0 font-inherit text-inherit">
+          <button type="button" onclick="document.getElementById('auratic-legal-modal').style.display='flex'" class="hover:text-[var(--text-primary)] transition-colors cursor-pointer bg-transparent border-0 p-0 font-inherit text-inherit whitespace-nowrap">
             IMPRESSUM &amp; DATENSCHUTZ (§ 5 DDG)
           </button>
-          <span>BERLIN // 52.5200° N, 13.4050° E</span>
+          <span class="whitespace-nowrap hidden 2xl:inline">BERLIN // 52.5200° N, 13.4050° E</span>
         </div>
       </div>
     </footer>
@@ -218,6 +256,9 @@ import '../styles/global.css';
 
     <!-- 10 // Interactive Audio Engine Core DSP Modal -->
     <AudioEngineModal />
+
+    <!-- 11 // Interactive Local-First App Showcase Modal (Feed & Daily) -->
+    <AppShowcaseModal />
 
     <script>
       // Live Clock & Light/Dark Theme Controller

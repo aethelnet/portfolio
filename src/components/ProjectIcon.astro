@@ -1,12 +1,36 @@
 ---
 // ProjectIcon.astro - Architects Desk Brutalist Vector Glyphs for Research Dossiers
 interface Props {
-  id: 'arc' | 'museum' | 'edison' | 'lgnn' | 'volt' | 'audio' | string;
+  id: 'feed' | 'daily' | 'arc' | 'museum' | 'edison' | 'lgnn' | 'volt' | 'audio' | string;
   class?: string;
 }
 
 const { id, class: className = "w-4 h-4" } = Astro.props;
 ---
+
+{id === 'feed' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class={className} stroke-linecap="round" stroke-linejoin="round" aria-label="Feed 2D Reading Desk Icon">
+    <!-- Finite 2D Desk Cards -->
+    <rect x="3" y="3" width="8" height="10" rx="1" stroke-width="1.5" fill="currentColor" fill-opacity="0.16" />
+    <rect x="13" y="3" width="8" height="6" rx="1" stroke-width="1.5" />
+    <rect x="3" y="15" width="8" height="6" rx="1" stroke-width="1.5" />
+    <rect x="13" y="11" width="8" height="10" rx="1" stroke-width="1.5" />
+    <circle cx="7" cy="8" r="1.2" fill="currentColor" />
+  </svg>
+)}
+
+{id === 'daily' && (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class={className} stroke-linecap="round" stroke-linejoin="round" aria-label="Daily Signed Habit Graph and Liquid ODE Icon">
+    <!-- Relaxation Baseline -->
+    <path d="M3 15h18" stroke-width="0.75" stroke-dasharray="2 2" stroke-opacity="0.55" />
+    <!-- Continuous Liquid Relaxation Curve -->
+    <path d="M3 16c2.5-7 5-9.5 8-5s5 2.5 10-5" stroke-width="1.75" />
+    <!-- Signed Routing Nodes -->
+    <circle cx="6.5" cy="9.5" r="1.6" fill="currentColor" />
+    <circle cx="13" cy="12.5" r="1.6" stroke-width="1.5" fill="var(--bg-card)" />
+    <circle cx="19.5" cy="7.5" r="1.6" fill="currentColor" />
+  </svg>
+)}
 
 {id === 'arc' && (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class={className} stroke-linecap="round" stroke-linejoin="round" aria-label="ARC-AGI-3 Grid Icon">

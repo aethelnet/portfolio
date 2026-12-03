@@ -1,0 +1,348 @@
+---
+// AppShowcaseModal.astro - Interactive Full-Resolution Local-First App Showcase (Feed & Daily)
+---
+
+<div id="app-showcase-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 opacity-0 pointer-events-none transition-opacity duration-300 font-mono-tech text-xs select-none">
+  <div class="relative w-full max-w-6xl h-[92vh] bg-[var(--bg-primary)] border border-[var(--border-strong)] rounded-lg shadow-2xl overflow-hidden flex flex-col">
+
+    <!-- Modal Header -->
+    <div class="px-4 sm:px-5 py-3 border-b border-[var(--border-hairline)] bg-[var(--bg-secondary)] flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span id="showcase-icon" class="shrink-0"></span>
+        <span id="showcase-header-title" class="font-bold text-[var(--text-primary)] tracking-wide truncate">AURATIC SYSTEMS // APP SHOWCASE</span>
+        <span id="showcase-badge" class="text-[10px] text-emerald-500 font-bold hidden md:inline shrink-0">[LOCAL-FIRST · ZERO TRACKING]</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a id="showcase-live-btn" href="#" target="_blank" rel="noreferrer" class="px-3 py-1 rounded bg-[var(--text-primary)] text-[var(--bg-primary)] text-[10px] font-bold hover:opacity-90 transition-opacity inline-flex items-center gap-1.5">
+          <span id="showcase-live-text">LIVE APP</span>
+          <span>↗</span>
+        </a>
+        <button id="showcase-close-btn" type="button" class="px-2.5 py-1 rounded border border-[var(--border-hairline)] hover:border-[var(--text-primary)] text-[10px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all cursor-pointer">
+          [SCHLIESSEN ✕]
+        </button>
+      </div>
+    </div>
+
+    <!-- View Tabs -->
+    <div id="showcase-tabs" class="px-4 sm:px-5 py-2 border-b border-[var(--border-hairline)] bg-[var(--bg-primary)] flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <!-- Dynamically populated view tabs -->
+    </div>
+
+    <!-- Main Stage: Crisp Screenshot Viewport + Architectural Sidebar -->
+    <div class="relative flex-1 w-full overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row">
+
+      <!-- Left: Framed Real App Screenshot -->
+      <div class="flex-1 bg-[var(--bg-secondary)] p-4 sm:p-6 flex flex-col items-center justify-center overflow-hidden min-h-[280px]">
+        <div class="w-full max-w-4xl border border-[var(--border-strong)] rounded-md overflow-hidden shadow-xl bg-white flex flex-col">
+          <!-- Browser Chrome Strip -->
+          <div class="px-3 py-1.5 bg-zinc-100 border-b border-zinc-200 flex items-center justify-between text-[10px] text-zinc-500">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-zinc-300"></span>
+              <span class="w-2 h-2 rounded-full bg-zinc-300"></span>
+              <span class="w-2 h-2 rounded-full bg-zinc-300"></span>
+            </div>
+            <span id="showcase-url-bar" class="font-mono text-zinc-600 truncate px-2">https://feed.aethelburg.network/</span>
+            <span id="showcase-slide-counter" class="text-zinc-400">1 / 4</span>
+          </div>
+          <!-- Image Frame -->
+          <div class="relative w-full bg-zinc-50 flex items-center justify-center overflow-hidden max-h-[60vh]">
+            <img id="showcase-img" src="" alt="" class="w-full h-auto max-h-[60vh] object-contain block" />
+          </div>
+        </div>
+
+        <!-- Prev / Next Navigation -->
+        <div class="mt-3 flex items-center gap-3 text-[10px] text-[var(--text-muted)]">
+          <button id="showcase-prev-btn" type="button" class="px-2.5 py-1 rounded border border-[var(--border-hairline)] hover:border-[var(--text-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] cursor-pointer transition-all">
+            ← ZURÜCK
+          </button>
+          <span id="showcase-caption-short" class="text-[var(--text-secondary)] text-center"></span>
+          <button id="showcase-next-btn" type="button" class="px-2.5 py-1 rounded border border-[var(--border-hairline)] hover:border-[var(--text-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] cursor-pointer transition-all">
+            WEITER →
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Architecture & UX Craft Notes -->
+      <div class="w-full lg:w-88 shrink-0 border-t lg:border-t-0 lg:border-l border-[var(--border-hairline)] bg-[var(--bg-primary)] p-5 flex flex-col justify-between gap-5 overflow-y-auto">
+        <div class="space-y-4">
+          <div>
+            <div id="showcase-view-kicker" class="text-[10px] uppercase tracking-wider text-emerald-500 font-bold">ANSICHT 01</div>
+            <h3 id="showcase-view-title" class="text-base font-bold text-[var(--text-primary)] mt-1"></h3>
+            <p id="showcase-view-desc" class="text-xs text-[var(--text-secondary)] leading-relaxed mt-2 font-sans"></p>
+          </div>
+
+          <div class="pt-3 border-t border-[var(--border-hairline)] space-y-2">
+            <div class="text-[10px] uppercase tracking-wider text-[var(--text-muted)]">Technische Highlights</div>
+            <ul id="showcase-bullets" class="space-y-1.5 text-[11px] text-[var(--text-secondary)] font-sans"></ul>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-hairline)] space-y-2">
+          <a id="showcase-cta-live" href="#" target="_blank" rel="noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-bold hover:opacity-90 transition-opacity">
+            <span id="showcase-cta-live-label">LIVE APP ÖFFNEN</span>
+            <span>↗</span>
+          </a>
+          <a id="showcase-cta-repo" href="#" target="_blank" rel="noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--text-primary)] text-[var(--text-primary)] text-xs font-bold transition-all">
+            <span>QUELLCODE AUF GITHUB</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  interface ShowcaseSlide {
+    tab: string;
+    title: string;
+    src: string;
+    alt: string;
+    desc: string;
+    bullets: string[];
+  }
+
+  interface ShowcaseApp {
+    headerTitle: string;
+    badge: string;
+    urlBar: string;
+    liveUrl: string;
+    liveLabel: string;
+    repoUrl: string;
+    iconSvg: string;
+    slides: ShowcaseSlide[];
+  }
+
+  const SHOWCASE_APPS: Record<string, ShowcaseApp> = {
+    feed: {
+      headerTitle: 'AURATIC SYSTEMS // FEED [LOCAL-FIRST 2D DESK & E2EE CIRCLE]',
+      badge: '[v0.175 · ZERO ACCOUNTS · ZERO BUILD]',
+      urlBar: 'https://feed.aethelburg.network/',
+      liveUrl: 'https://feed.aethelburg.network/',
+      liveLabel: 'FEED LIVE STARTEN',
+      repoUrl: 'https://github.com/aethelnet/feed',
+      iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="w-4 h-4 text-emerald-500" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="10" rx="1" stroke-width="1.5" fill="currentColor" fill-opacity="0.16"/><rect x="13" y="3" width="8" height="6" rx="1" stroke-width="1.5"/><rect x="3" y="15" width="8" height="6" rx="1" stroke-width="1.5"/><rect x="13" y="11" width="8" height="10" rx="1" stroke-width="1.5"/><circle cx="7" cy="8" r="1.2" fill="currentColor"/></svg>`,
+      slides: [
+        {
+          tab: '01 // 2D TISCH · VANILLA',
+          title: 'Endlicher 2D-Lesetisch statt Scroll-Algorithmus',
+          src: '/previews/feed-desk.png',
+          alt: 'Feed 2D Lesetisch im Vanilla-Preset mit OpenLibrary-Büchern und Internet-Archive-Audio',
+          desc: 'Alle Karten leben lokal in IndexedDB & localStorage. 22 offene Kultur- und Archiv-Adapter (OpenLibrary, Internet Archive, Bandcamp, Wikimedia, arXiv, PeerTube, RSS/Atom) plus eigene geteilte BSP-Notizkacheln direkt auf dem Tisch.',
+          bullets: [
+            'Kein Account, keine Cookies, kein Tracking — reiner Browser-Speicher + Python-Stdlib-Relay (0 Dependencies)',
+            'Karten wenden (R) für lokale #Tag- & Quellen-Gewichte, Zitate, Verzweigen oder Verdeckt-Legen',
+            'Offline-fähige PWA mit strikter script-src-CSP und automatischer EXIF/GPS-Bereinigung bei Fotos'
+          ]
+        },
+        {
+          tab: '02 // PAPIER · 7 SPRACHEN',
+          title: 'Druckhandwerk, Papier-Presets & 7 Sprachen inkl. RTL',
+          src: '/previews/feed-newsprint.png',
+          alt: 'Feed Newsprint-Papier-Preset mit Papier-Menü und 7 UI-Sprachen',
+          desc: 'Wechsle live zwischen Vanilla, Warm, Night, Zeitung (Newsprint) oder eigenem Mix, wähle Raster-Proportionen (True | 1:1 | 4:3 | 3:4) und 7 vollständig lokalisierte UI-Sprachen inklusive Persisch (Safe-RTL).',
+          bullets: [
+            'Deutsch · English · Español · Français · فارسی (RTL) · 中文 · Русский',
+            'Zero-Knowledge PC ↔ Handy Sync via QR-Kopplung, Offline-Recovery-Code & atomarer Schlüssel-Rotation',
+            'Sign-Out & vollständiger Local-Wipe löscht alle Schlüssel & IndexedDB-Vaults rückstandsfrei'
+          ]
+        },
+        {
+          tab: '03 // BLATT-EDITOR',
+          title: 'Vollbild-Block-Editor mit Zitat-Leiste & E2EE-Kreis',
+          src: '/previews/feed-sheet.png',
+          alt: 'Feed Vollbild Blatt-Editor mit zitierten Quellen und HTML5/Markdown Export',
+          desc: 'Zitiere Karten direkt vom Tisch in strukturierte Markdown-/LaTeX-Blätter, lege sie lokal ab oder teile sie nach Vertrauensgrad (Alle | ≤3° | ≤2° | 1° | Freunde ↔ mit fail-closed ECDH/AES-256-GCM).',
+          bullets: [
+            'Lebende Quellen: Nachträgliche Änderungen aktualisieren den Relay-Post ohne Duplikate',
+            'Export als eigenständige Single-File-HTML5-Seite, Markdown mit Quellen oder HiDPI-Print-PNG',
+            'Sichere HTTPS-Audio-Player & Click-to-Play-Embeds (zero Tracking vor dem Klick)'
+          ]
+        },
+        {
+          tab: '04 // EQUAL-EARTH-KARTE',
+          title: '27-KB-Offline-Vektorweltkarte ohne Tile-Server',
+          src: '/previews/feed-map.png',
+          alt: 'Feed Equal Earth Offline-Vektorweltkarte mit Zeit-Scrubber',
+          desc: 'Flächentreue Equal-Earth-Küstenlinien direkt eingebettet (~27 KB) — null externe Karten-Server, null IP-Leaks. Mit Zeit-Scrubber (24h / 7T / 30T / Alle), Kreis-Filter, Foto-Pins und optionaler Ortsunschärfe (~10 km Default).',
+          bullets: [
+            'Funktioniert komplett offline ohne Google Maps / Mapbox / fremde Tile-Requests',
+            'Eigene Lagepläne als Overlay + 1-Klick-Übergabe an OpenStreetMap / geo:-URI',
+            'Gegenseitige Freunde erhalten auf Wunsch präzise Koordinaten Ende-zu-Ende-verschlüsselt'
+          ]
+        }
+      ]
+    },
+    daily: {
+      headerTitle: 'AURATIC SYSTEMS // DAILY [SIGNED-GRAPH HABITS · LIQUID ODE · TABPFN]',
+      badge: '[v112 · OFFLINE PWA · AES-256-GCM CRDT]',
+      urlBar: 'https://daily.aethelburg.network/',
+      liveUrl: 'https://daily.aethelburg.network/',
+      liveLabel: 'DAILY LIVE STARTEN',
+      repoUrl: 'https://github.com/aethelnet/Daily',
+      iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="w-4 h-4 text-teal-500" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18" stroke-width="0.75" stroke-dasharray="2 2" stroke-opacity="0.55"/><path d="M3 16c2.5-7 5-9.5 8-5s5 2.5 10-5" stroke-width="1.75"/><circle cx="6.5" cy="9.5" r="1.6" fill="currentColor"/><circle cx="13" cy="12.5" r="1.6" stroke-width="1.5" fill="var(--bg-card)"/><circle cx="19.5" cy="7.5" r="1.6" fill="currentColor"/></svg>`,
+      slides: [
+        {
+          tab: '01 // HEUTE · +/- GRAPH',
+          title: 'Zyklenfreies +/- Gewohnheits-Routing ohne Schuld-Quoten',
+          src: '/previews/daily-today.png',
+          alt: 'Daily Heute-Ansicht mit signierten +/- Gewohnheitskarten und Stimmungs-Log',
+          desc: 'Erstelle Mehr (↑), Weniger (↓) oder Neutrale Spuren mit Tages-, Wochen-, Monats- oder rollierendem 24h-Ziel. Verknüpfe Gewohnheiten live (z. B. Lesen +1 → Kreativ, Später Kaffee −0,5 → Deep Work) und erfasse Zeiten entspannt per Retro-Check-in (Taste R).',
+          bullets: [
+            'Zero Presets, Zero Cloud-Account, Zero Tracking — läuft 100 % lokal als installierbare PWA',
+            'Stimmungs- & Zustands-Snapshots (Taste M) auf 5 orthogonalen Achsen + #Tags als Features',
+            'AES-256-GCM-verschlüsselter CRDT-Sync über WebDAV/Nextcloud oder privaten GitHub-Gist via QR'
+          ]
+        },
+        {
+          tab: '02 // ANALYSE · LIQUID ODE & TABPFN',
+          title: 'Dual-Engine Zustandskurve: Liquid Relaxation ODE & TabPFN v2',
+          src: '/previews/daily-analysis.png',
+          alt: 'Daily Analyse-Ansicht mit Liquid ODE Relaxationskurve und TabPFN v2 Prognose',
+          desc: 'Vergleiche deine echte Stimmungskurve direkt mit der analytisch gefitteten Liquid-Relaxations-ODE (ds/dt = -(s−s0)/τ + Σ w_i u_i) und lokalen TabPFN-v2-Tagesrhythmus-Prognosen — inklusive ehrlichem Out-of-Sample-Fehlertracking ab Tag 1.',
+          bullets: [
+            'Liquid ODE läuft sowohl lokal im Browser als auch in Python mit Leave-One-Out τ-Selektion',
+            'Optionaler Self-Host-Modus mit lokalem TabPFN v2 (Apache-2.0) + CSV-Feature-Export',
+            'Fertige Desktop- & Mobile-Pakete (.deb, .rpm, Windows, macOS, Android .apk, Flatpak-Prep)'
+          ]
+        }
+      ]
+    }
+  };
+
+  function initAppShowcase() {
+    const modal = document.getElementById('app-showcase-modal');
+    const closeBtn = document.getElementById('showcase-close-btn');
+    const iconEl = document.getElementById('showcase-icon');
+    const headerTitle = document.getElementById('showcase-header-title');
+    const badgeEl = document.getElementById('showcase-badge');
+    const liveBtn = document.getElementById('showcase-live-btn') as HTMLAnchorElement | null;
+    const liveText = document.getElementById('showcase-live-text');
+    const tabsEl = document.getElementById('showcase-tabs');
+    const urlBar = document.getElementById('showcase-url-bar');
+    const counterEl = document.getElementById('showcase-slide-counter');
+    const imgEl = document.getElementById('showcase-img') as HTMLImageElement | null;
+    const captionShort = document.getElementById('showcase-caption-short');
+    const prevBtn = document.getElementById('showcase-prev-btn');
+    const nextBtn = document.getElementById('showcase-next-btn');
+    const viewKicker = document.getElementById('showcase-view-kicker');
+    const viewTitle = document.getElementById('showcase-view-title');
+    const viewDesc = document.getElementById('showcase-view-desc');
+    const bulletsEl = document.getElementById('showcase-bullets');
+    const ctaLive = document.getElementById('showcase-cta-live') as HTMLAnchorElement | null;
+    const ctaLiveLabel = document.getElementById('showcase-cta-live-label');
+    const ctaRepo = document.getElementById('showcase-cta-repo') as HTMLAnchorElement | null;
+
+    let currentAppKey = 'feed';
+    let currentSlideIdx = 0;
+
+    function renderSlide() {
+      const app = SHOWCASE_APPS[currentAppKey];
+      if (!app) return;
+      const slide = app.slides[currentSlideIdx] || app.slides[0];
+      if (!slide) return;
+
+      if (imgEl) {
+        imgEl.src = slide.src;
+        imgEl.alt = slide.alt;
+      }
+      if (counterEl) counterEl.textContent = `${currentSlideIdx + 1} / ${app.slides.length}`;
+      if (captionShort) captionShort.textContent = slide.title;
+      if (viewKicker) viewKicker.textContent = `ANSICHT 0${currentSlideIdx + 1} // ${app.slides.length < 10 ? '0' : ''}${app.slides.length}`;
+      if (viewTitle) viewTitle.textContent = slide.title;
+      if (viewDesc) viewDesc.textContent = slide.desc;
+      if (bulletsEl) {
+        bulletsEl.innerHTML = slide.bullets
+          .map(b => `<li class="flex items-start gap-2"><span class="text-emerald-500 font-mono shrink-0">›</span><span>${b}</span></li>`)
+          .join('');
+      }
+
+      if (tabsEl) {
+        tabsEl.querySelectorAll('button[data-slide-idx]').forEach(btn => {
+          const idx = Number(btn.getAttribute('data-slide-idx'));
+          if (idx === currentSlideIdx) {
+            btn.className = 'px-2.5 py-1 rounded text-[10px] font-mono-tech border border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-primary)] font-bold transition-all cursor-pointer shrink-0';
+          } else {
+            btn.className = 'px-2.5 py-1 rounded text-[10px] font-mono-tech border border-[var(--border-hairline)] hover:border-[var(--text-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] transition-all cursor-pointer shrink-0';
+          }
+        });
+      }
+    }
+
+    function open(appKey: string, startSlide = 0) {
+      const app = SHOWCASE_APPS[appKey];
+      if (!app || !modal) return;
+      currentAppKey = appKey;
+      currentSlideIdx = Math.max(0, Math.min(startSlide, app.slides.length - 1));
+
+      if (iconEl) iconEl.innerHTML = app.iconSvg;
+      if (headerTitle) headerTitle.textContent = app.headerTitle;
+      if (badgeEl) badgeEl.textContent = app.badge;
+      if (urlBar) urlBar.textContent = app.urlBar;
+      if (liveBtn) liveBtn.href = app.liveUrl;
+      if (liveText) liveText.textContent = app.liveLabel;
+      if (ctaLive) ctaLive.href = app.liveUrl;
+      if (ctaLiveLabel) ctaLiveLabel.textContent = app.liveLabel;
+      if (ctaRepo) ctaRepo.href = app.repoUrl;
+
+      if (tabsEl) {
+        tabsEl.innerHTML = `<span class="text-[10px] text-[var(--text-muted)] mr-1 uppercase shrink-0">ANSICHTEN:</span>` +
+          app.slides.map((s, idx) => `<button type="button" data-slide-idx="${idx}">${s.tab}</button>`).join('');
+        tabsEl.querySelectorAll('button[data-slide-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentSlideIdx = Number(btn.getAttribute('data-slide-idx') || 0);
+            renderSlide();
+          });
+        });
+      }
+
+      renderSlide();
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function close() {
+      modal?.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    window.addEventListener('open-app-showcase', (e: any) => {
+      const appKey = e.detail?.id || 'feed';
+      const slideIdx = Number(e.detail?.slideIdx || 0);
+      open(appKey, slideIdx);
+    });
+
+    prevBtn?.addEventListener('click', () => {
+      const app = SHOWCASE_APPS[currentAppKey];
+      if (!app) return;
+      currentSlideIdx = (currentSlideIdx - 1 + app.slides.length) % app.slides.length;
+      renderSlide();
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      const app = SHOWCASE_APPS[currentAppKey];
+      if (!app) return;
+      currentSlideIdx = (currentSlideIdx + 1) % app.slides.length;
+      renderSlide();
+    });
+
+    closeBtn?.addEventListener('click', close);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) close();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (!modal || modal.classList.contains('pointer-events-none')) return;
+      if (e.key === 'Escape') {
+        close();
+      } else if (e.key === 'ArrowLeft') {
+        prevBtn?.click();
+      } else if (e.key === 'ArrowRight') {
+        nextBtn?.click();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAppShowcase);
+  } else {
+    initAppShowcase();
+  }
+</script>

@@ -9,80 +9,106 @@ import ProjectIcon from './ProjectIcon.astro';
 </div>
 
 <!-- Interactive Project Nodes Overlay (Anchored to Screen Coords via JS) -->
-<div id="project-nodes-container" class="fixed inset-0 overflow-hidden pointer-events-none z-20 hidden md:block transition-opacity duration-300 ease-in-out">
-  <!-- Node A: ARC-AGI-3 -->
+<div id="project-nodes-container" class="fixed inset-0 overflow-hidden pointer-events-none z-20 hidden lg:block transition-opacity duration-300 ease-in-out">
+  <!-- Node 01: Feed -->
+  <div id="node-feed" class="project-node absolute pointer-events-auto opacity-0 transition-opacity duration-300 group cursor-pointer" data-project="feed" style="top: 0; left: 0; will-change: transform; backface-visibility: hidden;">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded border border-emerald-500/60 bg-[var(--bg-card)] group-hover:border-[var(--text-primary)] group-hover:scale-110 transition-all flex items-center justify-center text-emerald-500 shadow-sm p-1">
+          <ProjectIcon id="feed" class="w-4 h-4" />
+        </div>
+        <div class="bg-[var(--bg-card)] border border-[var(--border-hairline)] group-hover:border-[var(--text-primary)] px-2.5 py-1 rounded shadow-sm transition-colors">
+          <div class="text-[10px] uppercase font-mono-tech tracking-wider text-emerald-600 dark:text-emerald-400">01 // LOCAL-FIRST DESK</div>
+          <div class="text-xs font-bold text-[var(--text-primary)] group-hover:underline underline-offset-4">Feed (2D Desk &amp; E2EE)</div>
+        </div>
+      </div>
+    </div>
+
+  <!-- Node 02: Daily -->
+  <div id="node-daily" class="project-node absolute pointer-events-auto opacity-0 transition-opacity duration-300 group cursor-pointer" data-project="daily" style="top: 0; left: 0; will-change: transform; backface-visibility: hidden;">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded border border-teal-500/60 bg-[var(--bg-card)] group-hover:border-[var(--text-primary)] group-hover:scale-110 transition-all flex items-center justify-center text-teal-500 shadow-sm p-1">
+          <ProjectIcon id="daily" class="w-4 h-4" />
+        </div>
+        <div class="bg-[var(--bg-card)] border border-[var(--border-hairline)] group-hover:border-[var(--text-primary)] px-2.5 py-1 rounded shadow-sm transition-colors">
+          <div class="text-[10px] uppercase font-mono-tech tracking-wider text-teal-600 dark:text-teal-400">02 // HABIT ODE &amp; TABPFN</div>
+          <div class="text-xs font-bold text-[var(--text-primary)] group-hover:underline underline-offset-4">Daily (Signed Graph)</div>
+        </div>
+      </div>
+    </div>
+
+  <!-- Node 03: ARC-AGI-3 -->
   <div id="node-arc" class="project-node absolute pointer-events-auto opacity-0 transition-opacity duration-300 group cursor-pointer" data-project="arc" style="top: 0; left: 0; will-change: transform; backface-visibility: hidden;">
       <div class="flex items-center gap-2.5">
         <div class="w-7 h-7 rounded border border-[var(--border-hairline)] bg-[var(--bg-card)] group-hover:border-[var(--text-primary)] group-hover:scale-110 transition-all flex items-center justify-center text-[var(--text-primary)] shadow-sm p-1">
           <ProjectIcon id="arc" class="w-4 h-4" />
         </div>
         <div class="bg-[var(--bg-card)] border border-[var(--border-hairline)] px-2.5 py-1 rounded shadow-sm">
-          <div class="text-[10px] uppercase font-mono-tech tracking-wider text-[var(--text-muted)]">01 // FRONTIER AI</div>
+          <div class="text-[10px] uppercase font-mono-tech tracking-wider text-[var(--text-muted)]">03 // FRONTIER AI</div>
           <div class="text-xs font-bold text-[var(--text-primary)] group-hover:underline underline-offset-4">ARC-AGI-3 Solver</div>
         </div>
       </div>
     </div>
 
-    <!-- Node B: Shadow Museum -->
+    <!-- Node 04: Shadow Museum -->
     <div id="node-museum" class="project-node absolute pointer-events-auto opacity-0 transition-opacity duration-300 group cursor-pointer" data-project="museum" style="top: 0; left: 0; will-change: transform; backface-visibility: hidden;">
       <div class="flex items-center gap-2.5">
         <div class="w-7 h-7 rounded border border-[var(--border-hairline)] bg-[var(--bg-card)] group-hover:border-[var(--text-primary)] group-hover:scale-110 transition-all flex items-center justify-center text-[var(--text-primary)] shadow-sm p-1">
           <ProjectIcon id="museum" class="w-4 h-4" />
         </div>
         <div class="bg-[var(--bg-card)] border border-[var(--border-hairline)] px-2.5 py-1 rounded shadow-sm">
-          <div class="text-[10px] uppercase font-mono-tech tracking-wider text-[var(--text-muted)]">02 // PROVENANCE GRAPH</div>
+          <div class="text-[10px] uppercase font-mono-tech tracking-wider text-[var(--text-muted)]">04 // PROVENANCE GRAPH</div>
           <div class="text-xs font-bold text-[var(--text-primary)] group-hover:underline underline-offset-4">Shadow Museum Atlas</div>
         </div>
       </div>
     </div>
 
-    <!-- Node C: Yu-Gi-Oh Edison Engine -->
+    <!-- Node 05: Yu-Gi-Oh Edison Engine -->
     <div id="node-edison" class="project-node absolute pointer-events-auto opacity-0 transition-opacity duration-300 group cursor-pointer" data-project="edison" style="top: 0; left: 0; will-change: transform; backface-visibility: hidden;">
       <div class="flex items-center gap-2.5">
         <div class="w-7 h-7 rounded border border-[var(--border-hairline)] bg-[var(--bg-card)] group-hover:border-[var(--text-primary)] group-hover:scale-110 transition-all flex items-center justify-center text-[var(--text-primary)] shadow-sm p-1">
           <ProjectIcon id="edison" class="w-4 h-4" />
         </div>
         <div class="bg-[var(--bg-card)] border border-[var(--border-hairline)] px-2.5 py-1 rounded shadow-sm">
-          <div class="text-[10px] uppercase font-mono-tech tracking-wider text-[var(--text-muted)]">03 // DETERMINISTIC STATE MACHINE</div>
-          <div class="text-xs font-bold text-[var(--text-primary)] group-hover:underline underline-offset-4">Edison Engine (WASM)</div>
+          <div class="text-[10px] uppercase font-mono-tech tracking-wider text-[var(--text-muted)]">05 // WASM ENGINE</div>
+          <div class="text-xs font-bold text-[var(--text-primary)] group-hover:underline underline-offset-4">Edison Engine</div>
         </div>
       </div>
     </div>
 
-    <!-- Node D: Continuous Liquid ODE -->
+    <!-- Node 06: Continuous Liquid ODE -->
     <div id="node-lgnn" class="project-node absolute pointer-events-auto opacity-0 transition-opacity duration-300 group cursor-pointer" data-project="lgnn" style="top: 0; left: 0; will-change: transform; backface-visibility: hidden;">
       <div class="flex items-center gap-2.5">
         <div class="w-7 h-7 rounded border border-[var(--border-hairline)] bg-[var(--bg-card)] group-hover:border-[var(--text-primary)] group-hover:scale-110 transition-all flex items-center justify-center text-[var(--text-primary)] shadow-sm p-1">
           <ProjectIcon id="lgnn" class="w-4 h-4" />
         </div>
         <div class="bg-[var(--bg-card)] border border-[var(--border-hairline)] px-2.5 py-1 rounded shadow-sm">
-          <div class="text-[10px] uppercase font-mono-tech tracking-wider text-[var(--text-muted)]">04 // DYNAMICAL SYSTEMS</div>
+          <div class="text-[10px] uppercase font-mono-tech tracking-wider text-[var(--text-muted)]">06 // DYNAMICAL SYSTEMS</div>
           <div class="text-xs font-bold text-[var(--text-primary)] group-hover:underline underline-offset-4">Liquid Neural Core</div>
         </div>
       </div>
     </div>
 
-    <!-- Node E: VoltGrid Cyber-Physical Dynamics -->
+    <!-- Node 07: VoltGrid Cyber-Physical Dynamics -->
     <div id="node-volt" class="project-node absolute pointer-events-auto opacity-0 transition-opacity duration-300 group cursor-pointer" data-project="volt" style="top: 0; left: 0; will-change: transform; backface-visibility: hidden;">
       <div class="flex items-center gap-2.5">
         <div class="w-7 h-7 rounded border border-[var(--border-hairline)] bg-[var(--bg-card)] group-hover:border-[var(--text-primary)] group-hover:scale-110 transition-all flex items-center justify-center text-[var(--text-primary)] shadow-sm p-1">
           <ProjectIcon id="volt" class="w-4 h-4" />
         </div>
         <div class="bg-[var(--bg-card)] border border-[var(--border-hairline)] px-2.5 py-1 rounded shadow-sm">
-          <div class="text-[10px] uppercase font-mono-tech tracking-wider text-[var(--text-muted)]">05 // CYBER-PHYSICAL SYSTEMS</div>
+          <div class="text-[10px] uppercase font-mono-tech tracking-wider text-[var(--text-muted)]">07 // CYBER-PHYSICAL</div>
           <div class="text-xs font-bold text-[var(--text-primary)] group-hover:underline underline-offset-4">VoltGrid Dynamics</div>
         </div>
       </div>
     </div>
 
-    <!-- Node F: Audio Engine Core -->
+    <!-- Node 08: Audio Engine Core -->
     <div id="node-audio" class="project-node absolute pointer-events-auto opacity-0 transition-opacity duration-300 group cursor-pointer" data-project="audio" style="top: 0; left: 0; will-change: transform; backface-visibility: hidden;">
       <div class="flex items-center gap-2.5">
         <div class="w-7 h-7 rounded border border-[var(--border-hairline)] bg-[var(--bg-card)] group-hover:border-[var(--text-primary)] group-hover:scale-110 transition-all flex items-center justify-center text-[var(--text-primary)] shadow-sm p-1">
           <ProjectIcon id="audio" class="w-4 h-4" />
         </div>
         <div class="bg-[var(--bg-card)] border border-[var(--border-hairline)] px-2.5 py-1 rounded shadow-sm">
-          <div class="text-[10px] uppercase font-mono-tech tracking-wider text-[var(--text-muted)]">06 // REAL-TIME DSP</div>
+          <div class="text-[10px] uppercase font-mono-tech tracking-wider text-[var(--text-muted)]">08 // REAL-TIME DSP</div>
           <div class="text-xs font-bold text-[var(--text-primary)] group-hover:underline underline-offset-4">Audio Engine Core</div>
         </div>
       </div>
@@ -105,6 +131,8 @@ import ProjectIcon from './ProjectIcon.astro';
   }
 
   const WAYPOINTS: Waypoint[] = [
+    { id: 'feed', name: 'Feed', sub: 'Local-First 2D Desk & E2EE', hx: 0.9, hy: 1.35, w11: 0.36, w12: -1.35, w21: 1.35, w22: 0.36, u: 0.25 },
+    { id: 'daily', name: 'Daily', sub: 'Signed-Graph Habit ODE', hx: 1.5, hy: 0.45, w11: 0.32, w12: -1.2, w21: 1.45, w22: 0.34, u: -0.2 },
     { id: 'arc', name: 'ARC-AGI-3 Solver', sub: 'Causal World Model', hx: -1.3, hy: 0.7, w11: 0.42, w12: -1.7, w21: 1.5, w22: 0.38, u: 0.6 },
     { id: 'museum', name: 'Shadow Museum', sub: 'Provenance Cartography', hx: 1.4, hy: 0.8, w11: 0.38, w12: -1.4, w21: 1.6, w22: 0.38, u: -0.5 },
     { id: 'edison', name: 'Edison Engine', sub: 'Deterministic State Machine', hx: -0.9, hy: -1.2, w11: 0.52, w12: -2.1, w21: 2.1, w22: 0.52, u: -0.8 },
@@ -121,54 +149,80 @@ import ProjectIcon from './ProjectIcon.astro';
 
     let width = 0;
     let height = 0;
+    let cx = 0;
+    let cy = 0;
+    let phaseScale = 1;
     const domain = 2.8;
+
+    function computeStageGeometry() {
+      const wideStage = width >= 1120;
+      cx = wideStage ? Math.round(width * 0.705) : Math.round(width / 2);
+      cy = Math.round(height * 0.50);
+      const availHalfW = wideStage ? Math.min(width - cx - 24, cx - 540) : width / 2;
+      phaseScale = Math.max(160, Math.min(Math.max(availHalfW, 200), height / 2));
+    }
 
     function resize() {
       const dpr = window.devicePixelRatio || 1;
       width = window.innerWidth;
       height = window.innerHeight;
+      computeStageGeometry();
       canvas.width = width * dpr;
       canvas.height = height * dpr;
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       updateNodePositions();
     }
     window.addEventListener('resize', resize);
 
     function toScreenX(hx: number): number {
-      return width / 2 + (hx / domain) * (Math.min(width, height) / 2);
+      return cx + (hx / domain) * phaseScale;
     }
     function toScreenY(hy: number): number {
-      return height / 2 - (hy / domain) * (Math.min(width, height) / 2);
+      return cy - (hy / domain) * phaseScale;
     }
     function toPhaseX(sx: number): number {
-      return ((sx - width / 2) / (Math.min(width, height) / 2)) * domain;
+      return ((sx - cx) / phaseScale) * domain;
     }
     function toPhaseY(sy: number): number {
-      return -((sy - height / 2) / (Math.min(width, height) / 2)) * domain;
+      return -((sy - cy) / phaseScale) * domain;
     }
 
     let orbitAngle = 0;
 
+    function getOrbitRadii(): [number, number] {
+      const maxRight = width - cx - 110;
+      const maxLeft = cx - 640;
+      const rx = Math.max(150, Math.min(295, maxRight, maxLeft > 140 ? maxLeft : maxRight));
+      const ry = Math.max(185, Math.min(height * 0.34, height / 2 - 115));
+      return [rx, ry];
+    }
+
     function updateNodePositions() {
-      if (width < 768) return; // Hidden on mobile, avoid calculations
-      // Perimeter ellipse dimensions keeping nodes outside the center headline
-      const rx = Math.max(300, Math.min(width * 0.44, width / 2 - 130));
-      const ry = Math.max(200, Math.min(height * 0.38, height / 2 - 80));
+      if (width < 1120) {
+        WAYPOINTS.forEach(wp => {
+          const el = document.getElementById(`node-${wp.id}`);
+          if (el) el.style.opacity = '0';
+        });
+        return;
+      }
+      const [rx, ry] = getOrbitRadii();
 
       const baseAngles: Record<string, number> = {
-        arc: (5 * Math.PI) / 6,
-        volt: Math.PI / 2,
-        museum: Math.PI / 6,
-        lgnn: -Math.PI / 6,
-        audio: -Math.PI / 2,
-        edison: -(5 * Math.PI) / 6,
+        feed: (3 * Math.PI) / 8,
+        daily: Math.PI / 8,
+        museum: -Math.PI / 8,
+        lgnn: -(3 * Math.PI) / 8,
+        edison: -(5 * Math.PI) / 8,
+        audio: -(7 * Math.PI) / 8,
+        volt: (7 * Math.PI) / 8,
+        arc: (5 * Math.PI) / 8,
       };
 
       WAYPOINTS.forEach(wp => {
         const base = baseAngles[wp.id] ?? 0;
         const currentAngle = base + orbitAngle;
-        const sx = width / 2 + Math.cos(currentAngle) * rx;
-        const sy = height / 2 - Math.sin(currentAngle) * ry;
+        const sx = cx + Math.cos(currentAngle) * rx;
+        const sy = cy - Math.sin(currentAngle) * ry;
 
         const el = document.getElementById(`node-${wp.id}`);
         if (el) {
@@ -361,32 +415,30 @@ import ProjectIcon from './ProjectIcon.astro';
       ctx.strokeStyle = gridLine;
       ctx.lineWidth = 1;
 
-      // Subtle axes
+      // Subtle axes anchored to unified phase-space origin
       ctx.beginPath();
-      ctx.moveTo(0, height / 2);
-      ctx.lineTo(width, height / 2);
-      ctx.moveTo(width / 2, 0);
-      ctx.lineTo(width / 2, height);
+      ctx.moveTo(0, cy);
+      ctx.lineTo(width, cy);
+      ctx.moveTo(cx, 0);
+      ctx.lineTo(cx, height);
       ctx.stroke();
 
       // Axis cross ticks
-      const minDim = Math.min(width, height);
       for (let r = 0.5; r <= 2.5; r += 0.5) {
-        const pxR = (r / domain) * (minDim / 2);
+        const pxR = (r / domain) * phaseScale;
         ctx.beginPath();
-        ctx.arc(width / 2, height / 2, pxR, 0, Math.PI * 2);
+        ctx.arc(cx, cy, pxR, 0, Math.PI * 2);
         ctx.stroke();
       }
 
       // 1b. Subtle Architectural Orbital Guide Ring for Attractors
-      if (width >= 768) {
-        const rx = Math.max(300, Math.min(width * 0.44, width / 2 - 130));
-        const ry = Math.max(200, Math.min(height * 0.38, height / 2 - 80));
-        ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.035)' : 'rgba(18, 18, 18, 0.03)';
+      if (width >= 1120) {
+        const [rx, ry] = getOrbitRadii();
+        ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(18, 18, 18, 0.045)';
         ctx.lineWidth = 1;
         ctx.setLineDash([4, 8]);
         ctx.beginPath();
-        ctx.ellipse(width / 2, height / 2, rx, ry, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
       }
