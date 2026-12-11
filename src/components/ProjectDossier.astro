@@ -127,23 +127,23 @@
     feed: {
       index: 'DOSSIER // 01 - LOCAL-FIRST READING DESK & E2EE CIRCLE',
       title: 'Feed (Substrate Desk)',
-      sub: 'Ruhiger 2D-Lesetisch, Block-Editor & Ende-zu-Ende-verschlüsselter Kreis',
+      sub: 'Ruhiger 2D-Lesetisch, Block-Editor & Ende-zu-Ende-verschlüsselter Kreis (v218)',
       metrics: [
-        { label: 'Architektur', value: 'Zero-Account · Zero-Build · PWA' },
-        { label: 'Kryptographie', value: 'ECDH P-256 + AES-256-GCM (Fail-Closed)' },
-        { label: 'Runtime & UI', value: 'Python 3 Stdlib (0 Deps) · 7 Sprachen' },
+        { label: 'Architektur', value: 'v218 · Zero-Account · Offline PWA' },
+        { label: 'Kryptographie', value: 'ECDH P-256 + AES-256-GCM + Device Lock' },
+        { label: 'Runtime & UI', value: 'Python 3 Stdlib · 24 Adapter · 8 Spr.' },
         { label: 'Live-Instanz', value: 'feed.aethelburg.network' }
       ],
       previews: [
         { label: '2D Tisch', src: '/previews/feed-desk.png', alt: 'Feed 2D Lesetisch mit Büchern und Audio' },
-        { label: 'Zeitung · 7 Spr.', src: '/previews/feed-newsprint.png', alt: 'Feed Newsprint-Papier-Preset mit 7 UI-Sprachen' },
+        { label: 'Zeitung · 8 Spr.', src: '/previews/feed-newsprint.png', alt: 'Feed Newsprint-Papier-Preset mit 8 UI-Sprachen' },
         { label: 'Blatt-Editor', src: '/previews/feed-sheet.png', alt: 'Feed Vollbild-Blatt-Editor mit Zitaten' },
         { label: 'Weltkarte', src: '/previews/feed-map.png', alt: 'Feed Equal-Earth Offline-Vektorweltkarte' }
       ],
       paragraphs: [
-        'Ersetzt algorithmische Endlos-Feeds durch einen ruhigen, endlichen 2D-Lesetisch im Browser (IndexedDB + localStorage) mit 22 offenen Kultur- und Archiv-Adaptern (OpenLibrary, Internet Archive, Bandcamp, Wikimedia, arXiv, PeerTube, RSS/Atom) sowie eigenem Markdown-/LaTeX-Blatt-Editor.',
-        'Teilen ohne Account, Passwort oder Tracking: Jedes Gerät erzeugt ein lokales ECDSA/ECDH-P-256-Schlüsselpaar. Beiträge an gegenseitige Freunde (↔) sind strikt fail-closed Ende-zu-Ende-verschlüsselt; Multi-Device-Sync (PC ↔ Handy) nutzt einen Zero-Knowledge-Vault mit QR-Kopplung, Offline-Recovery-Code, vollständigem Local-Wipe und atomarer Schlüssel-Rotation.',
-        'Inklusive 27-KB-Offline-Vektorweltkarte (Equal Earth, null externe Tile-Server), automatischer EXIF/GPS-Bereinigung bei Foto-Uploads, strikter script-src-CSP und 7 voll lokalisierten UI-Sprachen inklusive Persisch (RTL).'
+        'Ersetzt algorithmische Endlos-Feeds durch einen ruhigen, endlichen 2D-Lesetisch im Browser (IndexedDB + localStorage) mit 24 offenen Kultur-, Small-Web- und Archiv-Adaptern (OpenLibrary, Internet Archive, Bandcamp, Wikimedia, arXiv, PeerTube, Discourse, Lemmy, RSS/Atom), vereinheitlichtem Editorial-Normalisierungs-Gate (Old-Web-Gold vs. Link-Rot/Parked-Domain-Filter) sowie eigenem Markdown-/LaTeX-Blatt-Editor.',
+        'Teilen ohne Account, Passwort oder Tracking: Jedes Gerät erzeugt ein lokales ECDSA/ECDH-P-256-Schlüsselpaar. Beiträge an gegenseitige Freunde (↔) sind strikt fail-closed Ende-zu-Ende-verschlüsselt; Multi-Device-Sync (PC ↔ Handy) nutzt einen Zero-Knowledge-Vault mit QR-Kopplung, Offline-Recovery-Code, PBKDF2-Device-Lock (210k Runden + 1-Sek.-Notfall-Wipe) und atomarer Schlüssel-Rotation.',
+        'Inklusive 27-KB-Offline-Vektorweltkarte (Equal Earth, null externe Tile-Server), automatischer EXIF/GPS-Bereinigung bei Foto-Uploads, strikter script-src-CSP, optionalem lokalem Personal-OS-Companion (Cascade-PM & Daily) und 8 voll lokalisierten UI-Sprachen inklusive Arabisch & Persisch (RTL).'
       ],
       liveLink: 'https://feed.aethelburg.network/',
       liveLabel: 'FEED LIVE ÖFFNEN',
@@ -153,11 +153,11 @@
     daily: {
       index: 'DOSSIER // 02 - SIGNED-GRAPH HABITS & LIQUID ODE',
       title: 'Daily',
-      sub: 'Local-First Gewohnheits-Graph, Liquid Relaxation ODE & TabPFN v2',
+      sub: 'Local-First Gewohnheits-Graph, Liquid Relaxation ODE & TabPFN v2 (v123)',
       metrics: [
         { label: 'Dual-Engine', value: 'Liquid ODE (τ-Fit) + TabPFN v2' },
         { label: 'Sync & Crypto', value: 'AES-256-GCM CRDT (WebDAV / Gist)' },
-        { label: 'Plattformen', value: 'Offline PWA · .deb / .rpm / .apk' },
+        { label: 'Rhythmus-Log', value: 'Stundengenaue 24h / 7T / 30T Fenster' },
         { label: 'Live-App', value: 'daily.aethelburg.network' }
       ],
       previews: [
@@ -166,8 +166,8 @@
       ],
       paragraphs: [
         'Ein ruhiges, kompromisslos lokales Werkzeug für Gewohnheiten, Energie und Tagesrhythmen — komplett ohne Cloud-Account, Presets oder Tracking. Läuft offline als installierbare PWA im Browser oder selbstgehostet mit lokalem TabPFN v2 Foundation Model.',
-        'Gewohnheiten lassen sich über einen zyklenfreien +/- Live-Graphen verknüpfen (z. B. Lesen +1 → Kreativ, Später Kaffee −0,5 → Deep Work). Ein zeitkontinuierliches Liquid-Relaxations-ODE-Modell (ds/dt = -(s−s0)/τ + Σ w_i u_i) und TabPFN v2 berechnen 24h-Rhythmen und Prognosen direkt aus den eigenen Signalen.',
-        'Konfliktfreier Multi-Device-Sync via CRDT-Tombstones und clientseitiger AES-256-GCM-Verschlüsselung über beliebige WebDAV-Ordner oder private GitHub-Gists — inklusive QR-Pairing, zweisprachiger DE/EN-Oberfläche und fertigen Linux-/Desktop-/Android-Releases.'
+        'Gewohnheiten lassen sich über einen zyklenfreien +/- Live-Graphen verknüpfen (z. B. Lesen +1 → Kreativ, Später Kaffee −0,5 → Deep Work) — inklusive stundengenauer rollierender 7T/30T-Horizonte, Flow-Chips und einem zeitkontinuierlichen Liquid-Relaxations-ODE-Modell (ds/dt = -(s−s0)/τ + Σ w_i u_i) neben TabPFN v2.',
+        'Konfliktfreier Multi-Device-Sync via CRDT-Tombstones und clientseitiger AES-256-GCM-Verschlüsselung über WebDAV oder private GitHub-Gists — plus privacy-sicherer lokaler /api/pulse-Schnittstelle (rein numerisch, null Journal-Text) für das eigene Personal OS und fertigen .deb/.rpm/.apk-Releases.'
       ],
       liveLink: 'https://daily.aethelburg.network/',
       liveLabel: 'DAILY LIVE ÖFFNEN',
@@ -274,19 +274,18 @@
     },
     audio: {
       index: 'DOSSIER // 08 - SYSTEMS ARCHITECTURE & DSP',
-      title: 'Audio Engine Core',
-      sub: 'C++20 Real-Time DSP, Lock-Free Streaming & Plugin Delay Compensation',
+      title: 'Aethel Groove // Audio Engine Core',
+      sub: 'C++20 Real-Time DSP, FL Rack ↔ Renoise Tracker, SFZ & WASM3-Sandbox',
       metrics: [
-        { label: 'CTest Suite', value: '59 / 59 Passed (100%)' },
-        { label: 'Real-Time Safety', value: 'Zero Heap Alloc / Zero Mutex' },
-        { label: 'PDC Engine', value: 'Bit-Exakte Phasen-Kompensation' },
+        { label: 'Verifikation', value: '7/7 CTest Suites · CLAP-Validated' },
+        { label: 'Real-Time Safety', value: 'Zero Heap Alloc · 88.7× Realtime' },
+        { label: 'Plugin Sandbox', value: '14 WASM3 FX + 3 WASM3 Synths + SFZ' },
         { label: 'WASM Studio', value: 'audio.aethelburg.network' }
       ],
       paragraphs: [
-        'Eine hochperformante, echtzeitfähige C++20 Digital Signal Processing (DSP) Engine für latenzkritische Workstations und Audio-Server. Garantiert strikt null Heap-Allokationen und null blockierende Mutexes innerhalb des Audio-Render-Callbacks.',
-        'Verfügt über automatische Plugin Delay Compensation (PDC) mittels Ringpuffer-Verzögerungsleitungen zur vollständigen Eliminierung von Phasenauslöschungen sowie kontinuierliches Sample-Accurate Parameter Ramping (vektorisierte lineare FMA-Interpolation) gegen Klick- und Reißverschluss-Artefakte.',
-        'Integrierte analoge DSP-Emulationen basieren auf den Algorithmen von Chris Johnson (Airwindows) — darunter Baxandall-EQ, ButterComp2, PurestDrive, DeRez2, ClipOnly2 und Interstage — adaptiert für latenzfreie C++20 Vektorarchitektur.',
-        'Inklusive asynchroner Disk-Streaming-Engine mit latenzfreiem RAM-Pre-Roll-Header (0.0 ms Ansprechzeit) und lock-freiem SPSC-Ringpuffer-Prefetching sowie einer Golden-Master-Prüfsummensuite zur bit-exakten Verifikation aller Signalpfade.'
+        'Eine hochperformante C++20 Echtzeit-Audio-Engine samt eigener Workstation-App (Aethel Groove: FL-Channel-Rack ↔ Renoise-Tracker, Pattern-Matrix, CAD-Mixer & Bézier-MSEG-Modulation). Garantiert per Allocation-Trap-Suite strikt null Heap-Allokationen und null blockierende Mutexes im Audio-Callback (MixerGraph mit 8 Tracks + 16 FX: 1,13 % eines 64-Frame-Budgets auf x86_64).',
+        'Verfügt über eine vollständige SFZ-Sample-Engine, WSOLA-Timestretching, 14 gesandboxte WASM3-Effekte + 3 WASM3-Synthesizer, bit-exakte Plugin Delay Compensation (PDC), PolyBLEP-Oszillatoren und einen Buchla-292 Liquid-Vactrol-LPG — neben den adaptierten Airwindows-Algorithmen (Chris Johnson).',
+        'Läuft nativ über PipeWire 0.3 RT (Linux), WASAPI (Windows) und CoreAudio, bietet bidirektionale Hardware-Steuerung (Arturia BeatStep & PreSonus FaderPort V2 mit Motorfader) sowie ein CLAP-Validator-zertifiziertes Plugin und einen Off-Main-Thread AudioWorklet-Web-Showcase.'
       ],
       liveLink: 'https://audio.aethelburg.network',
       liveLabel: 'C++ WASM STUDIO',
