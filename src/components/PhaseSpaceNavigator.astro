@@ -36,15 +36,15 @@ import ProjectIcon from './ProjectIcon.astro';
       </div>
     </div>
 
-  <!-- Node 03: ARC-AGI-3 -->
+  <!-- Node 03: AI Benchmarks (ARC-AGI-3 & PLE) -->
   <div id="node-arc" class="project-node absolute pointer-events-auto opacity-0 transition-opacity duration-300 group cursor-pointer" data-project="arc" style="top: 0; left: 0; will-change: transform; backface-visibility: hidden;">
       <div class="flex items-center gap-2.5">
         <div class="w-7 h-7 rounded border border-[var(--border-hairline)] bg-[var(--bg-card)] group-hover:border-[var(--text-primary)] group-hover:scale-110 transition-all flex items-center justify-center text-[var(--text-primary)] shadow-sm p-1">
           <ProjectIcon id="arc" class="w-4 h-4" />
         </div>
         <div class="bg-[var(--bg-card)] border border-[var(--border-hairline)] px-2.5 py-1 rounded shadow-sm">
-          <div class="text-[10px] uppercase font-mono-tech tracking-wider text-[var(--text-muted)]">03 // FRONTIER AI</div>
-          <div class="text-xs font-bold text-[var(--text-primary)] group-hover:underline underline-offset-4">ARC-AGI-3 Solver</div>
+          <div class="text-[10px] uppercase font-mono-tech tracking-wider text-[var(--text-muted)]">03 // AI BENCHMARKS</div>
+          <div class="text-xs font-bold text-[var(--text-primary)] group-hover:underline underline-offset-4">ARC-AGI-3 &amp; PLE Harnesses</div>
         </div>
       </div>
     </div>
@@ -133,7 +133,7 @@ import ProjectIcon from './ProjectIcon.astro';
   const WAYPOINTS: Waypoint[] = [
     { id: 'feed', name: 'Feed', sub: 'Local-First 2D Desk & E2EE', hx: 0.9, hy: 1.35, w11: 0.36, w12: -1.35, w21: 1.35, w22: 0.36, u: 0.25 },
     { id: 'daily', name: 'Daily', sub: 'Signed-Graph Habit ODE', hx: 1.5, hy: 0.45, w11: 0.32, w12: -1.2, w21: 1.45, w22: 0.34, u: -0.2 },
-    { id: 'arc', name: 'ARC-AGI-3 Solver', sub: 'Causal World Model', hx: -1.3, hy: 0.7, w11: 0.42, w12: -1.7, w21: 1.5, w22: 0.38, u: 0.6 },
+    { id: 'arc', name: 'AI Benchmarks', sub: 'ARC-AGI-3 · PLE Harnesses', hx: -1.3, hy: 0.7, w11: 0.42, w12: -1.7, w21: 1.5, w22: 0.38, u: 0.6 },
     { id: 'museum', name: 'Shadow Museum', sub: 'Provenance Cartography', hx: 1.4, hy: 0.8, w11: 0.38, w12: -1.4, w21: 1.6, w22: 0.38, u: -0.5 },
     { id: 'edison', name: 'Edison Engine', sub: 'Deterministic State Machine', hx: -0.9, hy: -1.2, w11: 0.52, w12: -2.1, w21: 2.1, w22: 0.52, u: -0.8 },
     { id: 'lgnn', name: 'Liquid Neural Core', sub: 'Continuous-Time ODE', hx: 1.2, hy: -1.0, w11: 0.44, w12: -1.5, w21: 1.5, w22: 0.44, u: 0.0 },
