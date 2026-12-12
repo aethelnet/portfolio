@@ -328,23 +328,34 @@ import ProjectIcon from './ProjectIcon.astro';
     });
 
     // Dossier State Tracking (gracefully hide nodes while viewing dossier/modals)
+    // IMPORTANT: #project-nodes-container MUST ALWAYS stay pointer-events-none (fixed inset-0 z-20),
+    // otherwise closing a dossier would turn it into an invisible fullscreen click-blocker over header/footer/hero!
     let isDossierOpen = false;
+    const projectNodeEls = document.querySelectorAll('.project-node');
     window.addEventListener('open-dossier', () => {
       isDossierOpen = true;
       const container = document.getElementById('project-nodes-container');
       if (container) {
-        container.classList.add('opacity-0', 'pointer-events-none');
+        container.classList.add('opacity-0');
         container.classList.remove('opacity-100');
       }
+      projectNodeEls.forEach(n => {
+        n.classList.remove('pointer-events-auto');
+        n.classList.add('pointer-events-none');
+      });
     });
 
     window.addEventListener('close-dossier', () => {
       isDossierOpen = false;
       const container = document.getElementById('project-nodes-container');
       if (container) {
-        container.classList.remove('opacity-0', 'pointer-events-none');
+        container.classList.remove('opacity-0');
         container.classList.add('opacity-100');
       }
+      projectNodeEls.forEach(n => {
+        n.classList.remove('pointer-events-none');
+        n.classList.add('pointer-events-auto');
+      });
     });
 
     // Node click handlers

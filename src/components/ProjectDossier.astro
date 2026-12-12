@@ -479,7 +479,9 @@
     closeBtn?.addEventListener('click', close);
     backdrop?.addEventListener('click', close);
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') close();
+      if (e.key === 'Escape' && panel && !panel.classList.contains('translate-x-full')) {
+        close();
+      }
     });
   }
 

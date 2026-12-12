@@ -558,6 +558,7 @@ import ProjectIcon from './ProjectIcon.astro';
       if (autoInterval) {
         clearInterval(autoInterval);
         autoInterval = null;
+        if (btnAuto) btnAuto.textContent = '▶ AUTO-REPLAY';
       }
     }
 
